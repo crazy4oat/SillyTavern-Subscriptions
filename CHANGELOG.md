@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (fork)
+
+**New**
+- Claude Fable 5.2 in the model dropdown; the bare `fable` alias now points to Fable 5.2.
+
 ## 3.1.0
 
 Update: restart SillyTavern (it pulls the code), then run `npm install` inside

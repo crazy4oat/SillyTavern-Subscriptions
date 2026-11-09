@@ -38,7 +38,7 @@ function withEnv(patch, fn) {
 
 test('catalog leads with Opus 5.5 and knows Sonnet 5 / 5.5', () => {
     assert.equal(CLAUDE_MODELS[0].id, 'claude-opus-5-5');
-    for (const id of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-sonnet-5', 'claude-fable-5-1']) {
+    for (const id of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-sonnet-5', 'claude-fable-5-1', 'claude-fable-5-2']) {
         assert.ok(CLAUDE_MODELS.some((m) => m.id === id), id);
     }
     assert.equal(CANONICAL_TIER_MODELS.opus, 'claude-opus-5-5');

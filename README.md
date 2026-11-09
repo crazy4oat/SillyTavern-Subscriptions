@@ -53,7 +53,7 @@ changed: [CHANGELOG.md](CHANGELOG.md).
 - **One endpoint, every subscription** — `claude-*`, `gpt-*` and `gemini-*`
   models in one dropdown, each routed to its own backend. Or connect to a
   single provider from the panel if you want a shorter list.
-- **Claude** — Opus 5.5/5/4.8/4.7/4.6/4.5, Fable 5.1/5, Sonnet 5.5/5/4.6/4.5,
+- **Claude** — Opus 5.5/5/4.8/4.7/4.6/4.5, Fable 5.2/5.1/5, Sonnet 5.5/5/4.6/4.5,
   Haiku 4.5. Fable, Opus 4.7+ and Sonnet 5+ run with their full 1M context;
   Opus 4.6 and Sonnet 4.6 have explicit **(1M context)** entries. Reasoning
   effort `low…max`, thinking modes, real multi-turn context via session resume
