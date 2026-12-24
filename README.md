@@ -45,6 +45,10 @@ for Opus 5.5 — then restart. Also make sure Gemini's agy is 1.2.11 or newer
 tested with 0.154) — older ones are refused because the roleplay isolation
 depends on them.
 
+**Updating this fork for Opus 5.6:** run `npm install` inside
+`plugins/SillyTavern-Subscriptions` once and restart — Opus 5.6 needs Agent SDK
+0.3.354 or newer.
+
 Details, migration from the old plugins, and every setting: below. What
 changed: [CHANGELOG.md](CHANGELOG.md).
 
@@ -53,7 +57,7 @@ changed: [CHANGELOG.md](CHANGELOG.md).
 - **One endpoint, every subscription** — `claude-*`, `gpt-*` and `gemini-*`
   models in one dropdown, each routed to its own backend. Or connect to a
   single provider from the panel if you want a shorter list.
-- **Claude** — Opus 5.5/5/4.8/4.7/4.6/4.5, Fable 5.2/5.1/5, Sonnet 5.5/5/4.6/4.5,
+- **Claude** — Opus 5.6/5.5/5/4.8/4.7/4.6/4.5, Fable 5.2/5.1/5, Sonnet 5.5/5/4.6/4.5,
   Haiku 4.5. Fable, Opus 4.7+ and Sonnet 5+ run with their full 1M context;
   Opus 4.6 and Sonnet 4.6 have explicit **(1M context)** entries. Reasoning
   effort `low…max`, thinking modes, real multi-turn context via session resume
@@ -168,11 +172,11 @@ Settings in the panel apply from the next message — no reconnect needed.
 | --- | --- | --- |
 | Global | Show reasoning | Display only. Streams thinking summaries into ST's reasoning box (also enable **Request model reasoning** in ST's AI Response Configuration). Claude and Codex stream summaries; Antigravity's CLI never exposes Gemini thoughts. |
 | Claude | Backend | **Subscription only (default)** — only your Claude login is ever billed, never an API key (checked before each request). If Extra Usage is enabled on your Claude account, requests past your plan window — and Fast mode / the 4.6 "(1M context)" entries — are billed as Extra Usage; turn it off in your account settings if you don't want that. *Auto* — the subscription first; the API key is used for a request only when your plan's usage window is exhausted or rate limiting persists after retries (never just because a key exists). *API key* — keys from ST's Custom API key field, `ST_SUBSCRIPTIONS_CLAUDE_API_KEY`, `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN`, or `~/.claude/settings.json`'s env block; `ST_SUBSCRIPTIONS_CLAUDE_BASE_URL` / `ANTHROPIC_BASE_URL` points at a relay (a real `sk-ant-` key is never sent to a relay URL that only sits in settings.json). Your OAuth login is never modified. |
-| | Reasoning effort | `low … max`. Auto = the model's default (Opus 5.5 / Sonnet 5.5: medium, Opus 4.7: xhigh, most others: high). Levels a model lacks step down automatically; Haiku 4.5, Sonnet 4.5 and Opus 4.5 take no effort. |
-| | Thinking mode | Adaptive / On / Off. Fable, Opus 5.5 and Sonnet 5.5 always think (Off is ignored there); Off works on every other model. On forces a fixed thinking budget where a model allows one (Opus/Sonnet 4.6 and the 4.5 models); on newer models it behaves like Adaptive. Thinking counts toward the max response length. |
+| | Reasoning effort | `low … max`. Auto = the model's default (Opus 5.6 / Opus 5.5 / Sonnet 5.5: medium, Opus 4.7: xhigh, most others: high). Levels a model lacks step down automatically; Haiku 4.5, Sonnet 4.5 and Opus 4.5 take no effort. |
+| | Thinking mode | Adaptive / On / Off. Fable, Opus 5.6, Opus 5.5 and Sonnet 5.5 always think (Off is ignored there); Off works on every other model. On forces a fixed thinking budget where a model allows one (Opus/Sonnet 4.6 and the 4.5 models); on newer models it behaves like Adaptive. Thinking counts toward the max response length. |
 | | Session resume | On (recommended): real multi-turn session + prompt caching. |
 | | Identity mode | Adds one line naming the exact model (for cards that ask the model who it is). No coding preamble. |
-| | Fast mode | Opus 4.8 / 5 / 5.5 only. Draws Extra Usage credits (billed separately, not your plan window). |
+| | Fast mode | Opus 4.8 / 5 / 5.5 only (Opus 5.6 runs at normal speed). Draws Extra Usage credits (billed separately, not your plan window). |
 | Codex | Backend | **Subscription only (default)** — needs a ChatGPT login; an API-key login in Codex is refused, never billed, and so is a `config.toml` that points `openai_base_url` / `chatgpt_base_url` at a non-OpenAI host. *Auto* runs the Codex CLI exactly as configured — a relay provider or an API-key login there is billed on every request — and uses a key directly only when the CLI is missing or signed out. *API* uses `OPENAI_API_KEY` (+ `OPENAI_BASE_URL` for a relay) directly. |
 | | Reasoning effort | Auto = the model's own default (e.g. medium on GPT-5.5); the `model_reasoning_effort` in your Codex `config.toml` (a coding setting) is ignored. Clamped to the model's supported levels. |
 | | Verbosity | Default (medium) / low / high. |

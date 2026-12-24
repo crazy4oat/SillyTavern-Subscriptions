@@ -1092,13 +1092,13 @@ function boot() {
             claude.append(el2, es);
             claude.append(makeHelp(
                 'How hard Claude reasons before replying — low is fastest, max thinks longest (slower replies, more quota). ' +
-                'Auto uses the model\'s own default: medium on Opus 5.5 and Sonnet 5.5, xhigh on Opus 4.7, high on most others. ' +
+                'Auto uses the model\'s own default: medium on Opus 5.6, Opus 5.5 and Sonnet 5.5, xhigh on Opus 4.7, high on most others. ' +
                 'A level the model does not support steps down automatically (xhigh → high on the 4.6 models); Opus 4.5, ' +
                 'Sonnet 4.5 and Haiku 4.5 take no effort setting.',
             ));
             const [tl, ts] = makeSelectRow('Thinking mode', 'stSubsClaudeThinking', CLAUDE_THINKING, settings.claude.thinking, (v) => { settings.claude.thinking = oneOf(CLAUDE_THINKING, v, 'adaptive'); saveSettingsDebounced(); }, { adaptive: 'Adaptive (model decides — recommended)', on: 'On (fixed budget on the 4.x models)', off: 'Off (ignored by always-thinking models)' });
             claude.append(tl, ts);
-            claude.append(makeHelp('Fable 5 / 5.1 / 5.2, Opus 5.5 and Sonnet 5.5 always think, so Off is ignored there; Off works on every other model. On forces a fixed thinking budget where a model allows one (Opus/Sonnet 4.6 and the 4.5 models); on newer models it behaves like Adaptive. Thinking counts toward the max response length.'));
+            claude.append(makeHelp('Fable 5 / 5.1 / 5.2, Opus 5.6, Opus 5.5 and Sonnet 5.5 always think, so Off is ignored there; Off works on every other model. On forces a fixed thinking budget where a model allows one (Opus/Sonnet 4.6 and the 4.5 models); on newer models it behaves like Adaptive. Thinking counts toward the max response length.'));
             claude.append(makeHelp(
                 'Context: Fable, Opus 4.7 and newer, and Sonnet 5 and newer have a 1M-token window built in, so each is listed ' +
                 'once (older saved "[1m]" ids still work). Only Opus 4.6 and Sonnet 4.6 keep a separate "(1M context)" entry, ' +

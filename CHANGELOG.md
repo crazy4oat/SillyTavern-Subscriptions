@@ -4,6 +4,8 @@
 
 **New**
 - Claude Fable 5.2 in the model dropdown; the bare `fable` alias now points to Fable 5.2.
+- Claude Opus 5.6 in the model dropdown; the bare `opus` alias now points to Opus 5.6. Needs Agent SDK 0.3.354+: run `npm install` in the plugin folder once, then restart.
+- Fast mode is not sent for Opus 5.6 (the Anthropic API does not offer it there).
 
 ## 3.1.0
 

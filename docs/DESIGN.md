@@ -72,8 +72,8 @@ plugin, so a key is only ever billed after the user opts in (Auto or API).
 
 ## Claude specifics
 
-* **Agent SDK ≥ 0.3.285** (bundled Claude Code 2.1.285). The CLI version
-  decides model support: Opus 5.5 needs 2.1.280+, Sonnet 5.5 2.1.284+, Fable
+* **Agent SDK ≥ 0.3.354** (bundled Claude Code 2.1.354). The CLI version
+  decides model support: Opus 5.6 needs 2.1.354+, Opus 5.5 2.1.280+, Sonnet 5.5 2.1.284+, Fable
   2.1.251+. `/status` reports the CLI version next to the SDK version.
 * The catalog mirrors the CLI's baked model table: context window (native 1M
   vs a `[1m]` beta variant), thinking family (always / adaptive / hybrid /

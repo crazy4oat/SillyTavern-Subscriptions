@@ -36,12 +36,12 @@ function withEnv(patch, fn) {
 
 // ── catalog / model parsing ──
 
-test('catalog leads with Opus 5.5 and knows Sonnet 5 / 5.5', () => {
-    assert.equal(CLAUDE_MODELS[0].id, 'claude-opus-5-5');
-    for (const id of ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-sonnet-5', 'claude-fable-5-1', 'claude-fable-5-2']) {
+test('catalog leads with Opus 5.6 and knows Sonnet 5 / 5.5', () => {
+    assert.equal(CLAUDE_MODELS[0].id, 'claude-opus-5-6');
+    for (const id of ['claude-opus-5-6', 'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-sonnet-5', 'claude-fable-5-1', 'claude-fable-5-2']) {
         assert.ok(CLAUDE_MODELS.some((m) => m.id === id), id);
     }
-    assert.equal(CANONICAL_TIER_MODELS.opus, 'claude-opus-5-5');
+    assert.equal(CANONICAL_TIER_MODELS.opus, 'claude-opus-5-6');
     assert.equal(CANONICAL_TIER_MODELS.sonnet, 'claude-sonnet-5-5');
 });
 
@@ -79,8 +79,8 @@ test('parseClaudeModel: Opus 5.5, dotted ids, legacy [1m] on native models, alia
     assert.equal(s46.envPins.ANTHROPIC_DEFAULT_SONNET_MODEL, 'claude-sonnet-4-6');
 
     const alias = parseClaudeModel('opus');
-    assert.equal(alias.baseId, 'claude-opus-5-5');
-    assert.equal(alias.envPins.ANTHROPIC_DEFAULT_OPUS_MODEL, 'claude-opus-5-5');
+    assert.equal(alias.baseId, 'claude-opus-5-6');
+    assert.equal(alias.envPins.ANTHROPIC_DEFAULT_OPUS_MODEL, 'claude-opus-5-6');
     assert.equal(parseClaudeModel('sonnet[1m]').baseId, 'claude-sonnet-5-5');
 });
 
@@ -554,6 +554,10 @@ test('runner: fast mode is opt-in and only then bypasses the org check', async (
     assert.equal(r.calls[0].options.env.CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK, undefined);
     r = await runWith([start(), textBlock(), delta('a'), success], { claude: { fastMode: true } });
     assert.deepEqual(r.calls[0].options.settings, { fastMode: true });
+    r = await runWith([start('claude-opus-5-6'), textBlock(), delta('a'), success], { model: 'claude-opus-5-6', claude: { fastMode: true, effort: 'xhigh' } });
+    assert.equal(r.calls[0].options.model, 'claude-opus-5-6');
+    assert.equal(r.calls[0].options.effort, 'xhigh');
+    assert.equal(r.calls[0].options.settings, undefined);
     assert.equal(r.calls[0].options.env.CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK, '1');
 });
 
